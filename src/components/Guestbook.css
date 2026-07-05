@@ -1,0 +1,240 @@
+.guestbook-section {
+  padding: 6rem 2rem;
+  background-color: #1a1a1a;
+  background-image: 
+    radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%),
+    url('/ukiyoe_scroll_bg.png'); /* Blend with the ukiyo-e scroll background */
+  background-size: cover;
+  background-blend-mode: overlay;
+  color: #f4eadc;
+  font-family: 'Shippori Mincho', serif;
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.guestbook-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 4rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.guestbook-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.guestbook-title {
+  font-family: 'Yuji Syuku', serif;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.15em;
+  color: #e8dfd3;
+}
+
+.guestbook-subtitle {
+  font-size: 1.1rem;
+  color: rgba(232, 223, 211, 0.7);
+  letter-spacing: 0.05em;
+}
+
+/* Like Section */
+.like-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4rem;
+  gap: 1rem;
+}
+
+.like-btn {
+  background: transparent;
+  border: 2px solid #8b7d6b;
+  border-radius: 50px;
+  padding: 0.8rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  color: #f4eadc;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.like-btn.liked {
+  background: rgba(139, 125, 107, 0.2);
+  border-color: rgba(139, 125, 107, 0.5);
+  color: #d1c0a8;
+  cursor: default;
+}
+
+.like-icon {
+  font-size: 1.5rem;
+}
+
+.like-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.count-number {
+  font-size: 2.5rem;
+  font-family: 'Yuji Syuku', serif;
+  color: #e8dfd3;
+  line-height: 1;
+}
+
+.count-label {
+  font-size: 0.8rem;
+  color: rgba(232, 223, 211, 0.5);
+  letter-spacing: 0.2em;
+}
+
+/* Grid Layout */
+.guestbook-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+@media (max-width: 768px) {
+  .guestbook-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .guestbook-container {
+    padding: 2rem;
+  }
+}
+
+/* Form Area */
+.guestbook-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: rgba(232, 223, 211, 0.8);
+  letter-spacing: 0.1em;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  border-radius: 8px;
+  color: #f4eadc;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.guestbook-form input:focus,
+.guestbook-form textarea:focus {
+  outline: none;
+  border-color: #8b7d6b;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.submit-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f4eadc;
+  padding: 1rem;
+  border-radius: 8px;
+  font-family: 'Yuji Syuku', serif;
+  font-size: 1.2rem;
+  cursor: pointer;
+  letter-spacing: 0.2em;
+  margin-top: 1rem;
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Feed Area */
+.feed-title {
+  font-family: 'Yuji Syuku', serif;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #e8dfd3;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 1rem;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 1rem;
+}
+
+.comments-list::-webkit-scrollbar {
+  width: 4px;
+}
+.comments-list::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.1);
+}
+.comments-list::-webkit-scrollbar-thumb {
+  background: rgba(139, 125, 107, 0.5);
+  border-radius: 4px;
+}
+
+.empty-feed {
+  color: rgba(232, 223, 211, 0.5);
+  font-style: italic;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.comment-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #8b7d6b;
+  padding: 1.2rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.comment-author {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #e8dfd3;
+}
+
+.comment-date {
+  font-size: 0.8rem;
+  color: rgba(232, 223, 211, 0.5);
+}
+
+.comment-body {
+  font-size: 0.95rem;
+  color: rgba(232, 223, 211, 0.85);
+  line-height: 1.6;
+}

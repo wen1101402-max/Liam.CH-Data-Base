@@ -1,0 +1,1128 @@
+@import url('https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600&family=Yuji+Boku&family=Yuji+Syuku&display=swap');
+
+:root {
+  /* Wabi-Sabi Color Palette */
+  --color-bg: #f7f5f0; /* ?��???(Washi White) */
+  --color-text: #2c2c2c; /* 墨灰 (Sumi Gray) */
+  --color-accent: #8b7d6b; /* ?�茶 (Karecha) */
+  --color-overlay: rgba(247, 245, 240, 0.85); /* Glassmorphism base */
+  
+  /* Typography */
+  --font-serif: 'Shippori Mincho', 'Noto Serif JP', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Layout */
+  --spacing-sm: 1rem;
+  --spacing-md: 2.5rem;
+  --spacing-lg: 5rem;
+  --spacing-xl: 10rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  line-height: 1.8;
+  overflow-x: hidden;
+  letter-spacing: 0.05em;
+  
+  /* Anti-Theft: Prevent text selection */
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
+}
+
+/* Anti-Theft: Prevent image dragging and saving interactions */
+img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Glassmorphism Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: var(--spacing-md);
+  background: var(--color-overlay);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.4s ease;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.nav-links a {
+  margin-left: 2rem;
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--color-accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.85) grayscale(0.2);
+  transition: transform 10s ease-out;
+}
+
+.hero:hover .hero-bg {
+  transform: scale(1.05); /* Micro-animation */
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+  text-align: center;
+  color: #fff;
+  z-index: 1;
+}
+
+.hero-title {
+  font-family: 'Yuji Boku', 'Yuji Syuku', serif;
+  font-size: 5.5rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  margin: 0;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.8), 0 0 30px rgba(0,0,0,0.6);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.hero-subtitle {
+  font-family: 'Yuji Syuku', 'Shippori Mincho', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  line-height: 2.5;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5);
+  writing-mode: vertical-rl;
+}
+
+/* Vertical Japanese Typography */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  line-height: 2.5;
+  letter-spacing: 0.1em;
+}
+
+/* Featured Section (Carousel + Text) */
+.section-title {
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  color: var(--color-accent);
+  letter-spacing: 0.3em;
+}
+
+.featured-section {
+  padding: var(--spacing-xl) var(--spacing-md);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.post-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 
+    "carousel title"
+    "carousel text";
+  column-gap: var(--spacing-lg);
+  row-gap: var(--spacing-sm);
+  align-items: start;
+  padding: 100px var(--spacing-md) var(--spacing-md) var(--spacing-md);
+  border-radius: 12px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  height: 100vh;
+}
+
+.glassmorphism-post {
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08) !important;
+  transform-origin: center center;
+}
+
+.post-carousel {
+  grid-area: carousel;
+  width: 100%;
+  height: 80vh;
+}
+
+.post-title {
+  grid-area: title;
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  letter-spacing: 0.1em;
+  margin: 0;
+  padding-top: 10px;
+}
+
+.post-text {
+  grid-area: text;
+  width: 100%;
+  height: calc(80vh - 60px); /* Adjust for title height */
+  max-height: calc(80vh - 60px);
+  overflow-y: auto;
+  padding-right: 15px;
+}
+
+/* Custom Webkit Scrollbar for Post Text */
+.post-text::-webkit-scrollbar {
+  width: 6px;
+}
+.post-text::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+  border-radius: 4px;
+}
+.post-text::-webkit-scrollbar-thumb {
+  background: rgba(139, 125, 107, 0.5); /* Karecha with opacity */
+  border-radius: 4px;
+}
+.post-text::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 125, 107, 0.8);
+}
+
+/* Removed old .post-title styling since it's merged above */
+
+.post-text p {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.05rem;
+  color: var(--color-text);
+  line-height: 2;
+}
+
+.post-note {
+  font-size: 0.9rem !important;
+  color: #888 !important;
+  font-style: italic;
+}
+
+.fast-scroll-lane {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .post-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 15px 15px 15px; /* Minimal top padding */
+    height: 100dvh;
+    gap: 15px;
+    margin-top: 0 !important; /* Override inline styles */
+  }
+  .post-title {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 0;
+    padding-top: 60px; /* Leave space for navbar when at the very top */
+  }
+  .post-carousel {
+    max-width: 100%;
+    flex: none;
+    width: 100%;
+    height: 35vh; /* 1/3 of the screen roughly */
+  }
+  .post-text {
+    max-width: 100%;
+    flex: 1; /* Takes remaining height */
+    width: 100%;
+    max-height: none;
+    overflow-y: auto;
+    padding-right: 0;
+    overscroll-behavior-y: auto; /* Allow chaining */
+  }
+  .fast-scroll-lane {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 45px;
+    height: 55vh; /* Covers the text area which is now larger */
+    z-index: 10;
+    touch-action: pan-y;
+  }
+}
+
+/* Travelog & Philosophy */
+.philosophy-section {
+  background-color: #fff;
+  padding: var(--spacing-xl) var(--spacing-md);
+  scroll-snap-align: start;
+}
+
+.philosophy-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .philosophy-container {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.philosophy-sidebar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 250px;
+}
+
+.profile-image-container {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.05);
+}
+
+.logo-display-container {
+  width: 200px;
+  opacity: 0.9;
+  filter: drop-shadow(0px 2px 10px rgba(0,0,0,0.15));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.logo-display-container:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0px 5px 15px rgba(0,0,0,0.25));
+}
+
+.display-logo {
+  width: 100%;
+  height: auto;
+}
+
+.philosophy-content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.philosophy-text h3 {
+  font-family: var(--font-title);
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.philosophy-text p {
+  margin-bottom: var(--spacing-sm);
+}
+
+.logo-philosophy {
+  flex: 1;
+  background: var(--color-bg);
+  padding: var(--spacing-md);
+  border-left: 2px solid var(--color-accent);
+}
+
+.logo-philosophy p {
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--color-text);
+  opacity: 0.9;
+}
+
+.param-label {
+  color: var(--color-accent);
+  font-weight: 600;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: var(--spacing-sm);
+    gap: 15px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  .nav-links a {
+    margin-left: 0;
+    font-size: 0.85rem;
+  }
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  .philosophy-container {
+    flex-direction: column;
+    padding: 0;
+  }
+  .masonry-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
+
+
+/* ========================================================= */
+/* --- V3: Emakimono (Scroll) & Refactored Layout Styles --- */
+/* ========================================================= */
+
+/* --- Top Philosophy Blocks --- */
+.top-philosophy {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding: 4rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.author-intro-block, .logo-philosophy-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) {
+  .author-intro-block, .logo-philosophy-block {
+    flex-direction: row;
+    text-align: left;
+    padding: 3rem;
+  }
+}
+
+/* --- Emakimono Menu (Japanese Scroll Style) --- */
+.emakimono-menu {
+  width: 100%;
+  overflow-x: auto;
+  background-color: #1a1a1a;
+  border-top: 2px solid #2a2a2a;
+  border-bottom: 2px solid #2a2a2a;
+  padding: 2rem 0;
+  margin: 4rem 0;
+  /* subtle washi texture overlay */
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.scroll-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0 2rem;
+  min-width: max-content;
+}
+
+.scroll-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 1px solid #333;
+  padding: 1.5rem 0.8rem;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+  min-height: 120px;
+}
+
+.scroll-item:hover {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  border-color: #555;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.3em;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+/* --- Region Divider --- */
+.region-divider {
+  text-align: center;
+  margin: 6rem 0 3rem 0;
+  position: relative;
+}
+
+.region-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+  z-index: 1;
+}
+
+.region-title {
+  display: inline-block;
+  background: var(--bg-dark);
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+  font-family: "Noto Serif TC", serif;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+}
+
+/* --- Next Post Buttons --- */
+.next-post-wrapper {
+  margin-top: 3rem;
+  text-align: right;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+}
+
+.next-post-btn {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.next-post-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border-color: #555;
+}
+
+.floating-next-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 900;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.floating-next-btn:hover {
+  background: rgba(40, 40, 40, 0.9);
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .floating-next-btn {
+    bottom: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+/* --- Floating Button Group --- */
+.floating-btn-group {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 900;
+}
+
+.floating-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.floating-btn:hover {
+  background: rgba(40, 40, 40, 0.9);
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+/* Hide original single button to prevent conflict */
+.floating-next-btn {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .floating-btn-group {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .floating-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* --- Enhanced Japanese Elements (Emakimono & Wabi-sabi) --- */
+
+/* Scroll menu styling enhancements */
+.emakimono-menu {
+  background: 
+    linear-gradient(to bottom, #d9cbb8, #e8dfd3, #d9cbb8);
+  border-top: 8px solid #3c2a21;
+  border-bottom: 8px solid #3c2a21;
+  padding: 2rem 0;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.2);
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+/* Wooden rollers for the scroll */
+.emakimono-menu::before, .emakimono-menu::after {
+  content: '';
+  position: absolute;
+  top: -15px;
+  bottom: -15px;
+  width: 30px;
+  background: linear-gradient(to right, #4a3325, #7a5a40, #4a3325);
+  border-radius: 5px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+.emakimono-menu::before {
+  left: 0;
+}
+.emakimono-menu::after {
+  right: 0;
+}
+
+.scroll-wrapper {
+  display: flex;
+  overflow-x: auto;
+  gap: 3rem;
+  padding: 0 4rem;
+  /* hide scrollbar for elegance */
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.scroll-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-item {
+  color: #3c2a21;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  padding: 1rem;
+  border: 1px solid rgba(60, 42, 33, 0.3);
+  background: rgba(255,255,255,0.2);
+  transition: all 0.4s ease;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.scroll-item:hover {
+  background: #3c2a21;
+  color: #e8dfd3;
+  transform: scale(1.05);
+}
+
+/* Region Dividers with Seigaiha (Wave) subtle background */
+.region-divider {
+  text-align: center;
+  padding: 4rem 0;
+  margin: 6rem 0 3rem 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  background-image: 
+    radial-gradient(circle at 100% 150%, transparent 20%, rgba(255,255,255,0.03) 21%, rgba(255,255,255,0.03) 34%, transparent 35%, transparent),
+    radial-gradient(circle at 0% 150%, transparent 20%, rgba(255,255,255,0.03) 21%, rgba(255,255,255,0.03) 34%, transparent 35%, transparent);
+  background-size: 60px 30px;
+}
+
+.region-divider h2 {
+  font-family: "Noto Serif TC", serif;
+  font-size: 2.5rem;
+  color: var(--text-primary);
+  letter-spacing: 0.5em;
+  margin: 0;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+/* --- V4: Thematic Regional Zones & Glassmorphism --- */
+
+/* Import Japanese Calligraphy Font */
+
+
+/* Apply font to Emakimono menu and region dividers */
+.emakimono-menu, .region-divider h2 {
+  font-family: 'Yuji Syuku', serif;
+}
+
+/* Glassmorphism Emakimono background with Ukiyo-e */
+.emakimono-menu {
+  background: 
+    linear-gradient(to right, rgba(200, 185, 160, 0.7), rgba(220, 210, 190, 0.7)),
+    url('/ukiyoe_scroll_bg.png') center/cover no-repeat;
+  border-top: 8px solid #3c2a21;
+  border-bottom: 8px solid #3c2a21;
+  padding: 3rem 0;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.2);
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+.scroll-wrapper {
+  display: flex;
+  overflow-x: auto;
+  gap: 3rem;
+  padding: 0 4rem;
+  -ms-overflow-style: none; 
+  scrollbar-width: none;
+}
+
+.scroll-item {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  padding: 1.5rem 1rem;
+  border: 1px solid rgba(60, 42, 33, 0.5);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  transition: all 0.4s ease;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.scroll-item:hover {
+  background: rgba(60, 42, 33, 0.85);
+  color: #f4eadc;
+  transform: scale(1.08) translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* Region Zones Wabi-sabi Backgrounds */
+.region-zone {
+  position: relative;
+  width: 100%;
+  padding-bottom: 3rem;
+  transition: background-color 1s ease;
+}
+
+/* 0. Ise (Ocean, Light Blue/Slate) */
+.region-zone[data-region="ise"] {
+  background-color: #1a2430;
+}
+.region-zone[data-region="ise"] .region-divider {
+  background-image: 
+    radial-gradient(circle at 100% 150%, transparent 20%, rgba(255,255,255,0.04) 21%, rgba(255,255,255,0.04) 34%, transparent 35%, transparent),
+    radial-gradient(circle at 0% 150%, transparent 20%, rgba(255,255,255,0.04) 21%, rgba(255,255,255,0.04) 34%, transparent 35%, transparent);
+  background-size: 60px 30px;
+}
+
+/* 1. Kumano (Mountains, Earth tone) */
+.region-zone[data-region="kumano"] {
+  background-color: #1c2118;
+}
+
+/* 2. Wakayama (Castle/Coast, Muted Plum) */
+.region-zone[data-region="wakayama"] {
+  background-color: #261f22;
+}
+
+/* 3. Keihan (Classic, Dark Crimson) */
+.region-zone[data-region="keihan"] {
+  background-color: #2a1616;
+}
+
+/* 4. Sanyo (Sunshine, Warm Ochre) */
+.region-zone[data-region="sanyo"] {
+  background-color: #282215;
+}
+
+/* 5. Sanin (Mythology, Solemn Indigo with Inaba Rabbit) */
+.region-zone[data-region="sanin"] {
+  background-color: #1d1a29;
+  background-image: url('/inaba_rabbit.png');
+  background-size: 800px;
+  background-position: bottom right;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  /* Blend mode to make it wabi-sabi subtle */
+  background-blend-mode: overlay;
+}
+
+/* 6. Shiga (Lake Biwa, Deep Teal) */
+.region-zone[data-region="shiga"] {
+  background-color: #142226;
+}
+
+/* Divider Adjustments for Thematic Zones */
+.region-divider {
+  text-align: center;
+  padding: 4rem 0;
+  margin: 0 0 3rem 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background-color: transparent;
+}
+.region-divider h2 {
+  font-size: 3.5rem;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.3em;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+/* --- V5: Hero Cover Aesthetics --- */
+.hero-section {
+  position: relative;
+  background-image: linear-gradient(
+      to bottom, 
+      rgba(15, 15, 15, 0.3) 0%, 
+      rgba(15, 15, 15, 0.8) 70%, 
+      rgba(15, 15, 15, 1) 100%
+    ), 
+    url('/hero_cover.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Add a subtle blend mode for extreme wabi-sabi mood */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at center, transparent 0%, #0f0f0f 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-section h1, .hero-section .subtitle, .hero-section .author-info {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.9);
+}
+
+.hero-section h1 {
+  font-family: 'Yuji Syuku', serif;
+  font-size: 6rem;
+}
+
+/* --- V6: Text Legibility & Contrast Fixes --- */
+
+/* Give the post text a frosted glass backing to ensure contrast against any thematic background */
+.post-text {
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(12px);
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.post-text h2, .post-text h3 {
+  color: #f4eadc;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  font-family: 'Yuji Syuku', serif;
+  margin-bottom: 1.5rem;
+}
+
+.post-text p {
+  color: rgba(244, 234, 220, 0.85);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+/* Ensure the scroll animated post container itself has a good gap and alignment */
+.post-container {
+  gap: 2rem;
+  margin: 3rem auto;
+  align-items: center;
+}
+
+/* Region titles need more pop */
+.region-divider h2 {
+  background: rgba(15, 15, 15, 0.5);
+  backdrop-filter: blur(8px);
+  display: inline-block;
+  padding: 1rem 3rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* --- V7: Layout Alignment Fixes --- */
+.post-container {
+  display: grid !important;
+  grid-template-columns: 1.5fr 1fr !important;
+  grid-template-areas: "carousel text" !important;
+  align-items: center !important;
+  gap: 3rem !important;
+  padding: 40px var(--spacing-md) !important;
+}
+
+.post-carousel {
+  grid-area: carousel !important;
+}
+
+.post-text {
+  grid-area: text !important;
+}
+
+@media (max-width: 900px) {
+  .post-container {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    padding-top: 80px !important; /* Space for navbar */
+  }
+}
+
+/* --- V8: Floating Buttons Contrast Fix --- */
+.floating-btn {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4) !important;
+}
+
+.floating-btn:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: #ffffff !important;
+}
+
+/* Ensure SVG icons inherit the white color */
+.floating-btn svg {
+  stroke: currentColor;
+  fill: none;
+}
+
+/* --- V9: Floating Buttons Japanese Contrast Fix --- */
+.floating-btn {
+  background: rgba(247, 245, 240, 0.65) !important; /* Washi white translucent */
+  border: 1px solid rgba(44, 44, 44, 0.2) !important;
+  color: #2c2c2c !important; /* Sumi Gray */
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+}
+
+.floating-btn:hover {
+  background: rgba(247, 245, 240, 0.95) !important; /* Less transparent on hover */
+  border: 1px solid rgba(44, 44, 44, 0.5) !important;
+  color: #1a1a1a !important;
+  transform: scale(1.1) !important;
+}
+
+/* Ensure SVG icons inherit the Sumi Gray color */
+.floating-btn svg {
+  stroke: currentColor;
+  fill: none;
+}
+
+/* --- V10: Carousel Vertical Alignment Fix --- */
+.post-carousel {
+  height: auto !important; /* Allow the container to shrink to image height, making vertical centering work */
+}
+
+.carousel-container {
+  height: auto !important;
+}
+
+.carousel-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- V11: Mobile UX Fixes (Larger Images, Scrollable Text) --- */
+@media (max-width: 900px) {
+  .post-container {
+    height: 90vh !important; /* Cap height to screen size so text can scroll internally */
+    min-height: auto !important;
+    overflow: hidden;
+    padding-bottom: 20px !important;
+  }
+  
+  .post-carousel {
+    height: 45vh !important; /* Make images significantly larger on mobile */
+    flex-shrink: 0;
+  }
+  
+  .post-text {
+    flex: 1;
+    overflow-y: auto !important; /* Enable internal scroll for text */
+    -webkit-overflow-scrolling: touch;
+    padding: 1.5rem !important;
+    margin-bottom: 10px;
+  }
+  
+  /* Make the title stick to top when scrolling text */
+  .post-text h3.post-title {
+    position: sticky;
+    top: 0;
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(10px);
+    margin: -1.5rem -1.5rem 1rem -1.5rem;
+    padding: 1.5rem;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+}
+
+/* --- V12: Guestbook Left Button --- */
+.guestbook-left-btn {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 900;
+}
+
+@media (max-width: 768px) {
+  .guestbook-left-btn {
+    bottom: 1rem;
+    left: 1rem;
+  }
+}
