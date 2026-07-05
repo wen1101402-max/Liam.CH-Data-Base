@@ -145,3 +145,27 @@
 .fullscreen-close:hover {
   opacity: 1;
 }
+
+/* Swipe Indicator */
+.mobile-swipe-indicator {
+  display: none;
+  text-align: center;
+  margin-top: 8px;
+  width: 100%;
+}
+.swipe-text {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+  animation: pulse-swipe 2.5s infinite;
+}
+@keyframes pulse-swipe {
+  0% { opacity: 0.3; transform: scale(0.98); }
+  50% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0.3; transform: scale(0.98); }
+}
+@media (max-width: 768px) {
+  .mobile-swipe-indicator {
+    display: block;
+  }
+}

@@ -1101,8 +1101,8 @@ img {
   
   /* Make the title stick to top when scrolling text */
   .post-text h3.post-title {
-    position: sticky;
-    top: 0;
+    position: relative;
+    
     background: rgba(15, 15, 15, 0.85);
     backdrop-filter: blur(10px);
     margin: -1.5rem -1.5rem 1rem -1.5rem;
@@ -1124,5 +1124,75 @@ img {
   .guestbook-left-btn {
     bottom: 1rem;
     left: 1rem;
+  }
+}
+
+/* --- V13: Strict Mobile 1/3 Image & 2/3 Text Layout --- */
+@media (max-width: 900px) {
+  .post-container {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 100dvh !important;
+    padding: 70px 10px 10px 10px !important; /* Space for navbar top */
+    margin: 0 !important;
+    gap: 15px !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+  }
+  
+  .post-carousel {
+    flex: 0 0 35% !important; /* Exactly 35% height (approx 1/3) */
+    height: 35% !important;
+    max-height: 35% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .carousel-container {
+    height: 100% !important;
+    max-height: 100% !important;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .carousel-track {
+    flex: 1; /* Take up all space inside carousel container minus pagination */
+    height: 100%;
+  }
+  
+  .carousel-slide {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  .carousel-slide img {
+    max-height: 100% !important;
+    width: auto !important;
+    object-fit: contain !important; /* Ensure the whole image is visible without cropping */
+  }
+
+  .post-text {
+    flex: 1 1 auto !important; /* Takes up the remaining 65% (approx 2/3) */
+    height: 60% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+  }
+  
+  .post-text h3.post-title {
+    position: relative !important; /* Ensure it scrolls out of the way */
+    background: transparent !important; /* No black box needed if it scrolls */
+    border-bottom: 1px solid rgba(255,255,255,0.2) !important;
+    margin: 0 0 1rem 0 !important;
+    padding: 0 0 1rem 0 !important;
+    backdrop-filter: none !important;
   }
 }

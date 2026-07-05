@@ -57,7 +57,7 @@ const IGCarousel = ({ images }) => {
         ))}
       </div>
       
-      {/* Pagination Dots */}
+            {/* Pagination Dots */}
       <div className="carousel-pagination">
         {images.map((_, idx) => (
           <span 
@@ -66,6 +66,11 @@ const IGCarousel = ({ images }) => {
             onClick={() => scrollTo(idx)}
           />
         ))}
+      </div>
+      
+      {/* Swipe Indicator (Mobile Only) */}
+      <div className="mobile-swipe-indicator">
+        <span className="swipe-text">⟵ 左右滑動 ⟶</span>
       </div>
       
       {/* Navigation Arrows (Optional for desktop) */}
